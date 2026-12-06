@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset=""UTF-8">
+    <meta name=""viewport" content=""width=device-witdh, initial-scale="1.0">
+    <title>SISTEM MANAJEMEN LAUNDRY</title>
+    <!-- Menghubungkan ke file CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1> SISTEM MANAJEMEN LAUNDRY </h1>
+        <p> Kelola Pelanggan, Transaksi, Status Cucian & Laporan Pendapatan</p>
+    </header>
+
+    <!-- Laporan Pendapatan & Ringkasan -->
+     <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Total Pendapatan</h3>
+            <p id="Total Pendapatan">Rp 0</p>
+        </div>
+        <div class="stat-card card-warning">
+            <h3>Sedang Diproses</h3>
+            <p id="Jumlah Proses">0 Cucian</p>
+        </div>
+        <div class="stat-card card-success">
+            <h3> Siap Diambil</h3>
+            <p id="JumlahSelesai">0 Cucian</p>
+        </div>
+     </div>
+
+     <div class="main-grid">
+        <!-- Form Transaksi & Data Pelanggan -->
+         <div class="card"
+         <h2> Transaksi Baru </h2>
+         <form id="Form Laundry">
+            <div class="from-group">
+                <label>Nama Pelanggan</label>
+                <input type="text" id="nama" placeholder="Contoh: Tasya Aulia" required>
+            </div>
+            <div class="form-group">
+                <label>No. Whatsapp (Format: 628xxx)</label>
+                <input type="text" id="noWa" placeholder="Contoh: 62812345678" required>
+            </div>
+            <div class="form-group">
+                <label>Jenis Layanan</label>
+                <select id="layanan" onchange="hitungTotal()">
+                    <option value="6000">Cuci Komplit (Rp. 6.000/kg)</option>
+                    <option value="4000">Cuci Kering (Rp. 4.000/kg)</option>
+                    <option value="4000">Strika Saja (Rp. 4.000/kg)</option>
+                    <option value="12000">Exspress 1 Hari (Rp. 12.000/kg)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Berat Cucian (Kg)</label>
+                <input type="number" id="berat" step="0.1" min="0.5" value="1" oninput="hitungTotal()" required>
+            </div>
+            <div class="form-group">
+                <label>Total Biaya</label>
+                <input type="text" id="tampilTotal" value=" Rp 6.000" readonly class="input-readonly">                
+            </div>
+            <button type="submit"> Simpan Transaksi</button>
+        </form>
+    </div>
+
+    <!-- Tabel Status Pengerjaan & Notifikasi -->
+     <div class="card">
+        <h2> Daftar Transaksi & Status Pengerjaan </h2>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th> Pelanggan</th>
+                        <th>Layanan</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Aksi & Notifikasi</th>
+                    </tr>
+                </thead>
+                <tbody> id="tabelData">
+                    <!-- Data akan dimuat otomatis oleh script.js -->
+                </tbody>
+            </table>
+        </div>
+     </div>
+</div>
+
+<!-- Menghubungkan ke file JavaScript -->
+<script src="script.js"></script>
+</body>
+</html>
