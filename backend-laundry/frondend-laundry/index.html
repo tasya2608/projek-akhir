@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Manajemen Laundry</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Sistem Manajemen Laundry</h1>
+    <p>Kelola Pelanggan, Transaksi, Status Cucian & Laporan Pendapatan</p>
+  </header>
+
+  <main class="container">
+    <!-- Ringkasan Laporan Pendapatan -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <h3>Total Transaksi</h3>
+        <p id="total-transaksi">0</p>
+      </div>
+      <div class="stat-card">
+        <h3>Cucian Selesai / Diambil</h3>
+        <p id="cucian-selesai">0</p>
+      </div>
+      <div class="stat-card highlight">
+        <h3>Total Pendapatan</h3>
+        <p id="total-pendapatan">Rp0</p>
+      </div>
+    </section>
+
+    <div class="content-grid">
+      <!-- Form Input Transaksi Baru -->
+      <section class="card">
+        <h2>Tambah Transaksi Baru</h2>
+        <form id="form-transaksi">
+          <div class="form-group">
+            <label for="namaPelanggan">Nama Pelanggan</label>
+            <input type="text" id="namaPelanggan" placeholder="Contoh: ningrum" required>
+          </div>
+
+          <div class="form-group">
+            <label for="noWa">Nomor WhatsApp (Awali 62)</label>
+            <input type="text" id="noWa" placeholder="Contoh: 627448576356" required>
+          </div>
+
+          <div class="form-group">
+            <label for="alamat">Alamat Pelanggan</label>
+            <input type="text" id="alamat" placeholder="Contoh: Jl. Merdeka No.10" required>
+          </div>
+
+          <div class="form-group">
+            <label for="layanan">Jenis Layanan</label>
+            <select id="layanan" required>
+              <option value="Cuci Komplit" data-harga="7000">Cuci Komplit (Rp7.000 / kg)</option>
+              <option value="Cuci Kering" data-harga="5000">Cuci Kering (Rp5.000 / kg)</option>
+              <option value="Setrika Saja" data-harga="4000">Setrika Saja (Rp4.000 / kg)</option>
+              <option value="Express 1 Hari" data-harga="12000">Express 1 Hari (Rp12.000 / kg)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="berat">Berat Cucian (kg)</label>
+            <input type="number" id="berat" min="1" step="0.5" value="1" required>
+          </div>
+
+          <div class="form-group">
+            <label for="totalHarga">Total Harga (Rp)</label>
+            <input type="number" id="totalHarga" readonly required>
+          </div>
+
+          <button type="submit" class="btn-primary">Simpan Transaksi</button>
+        </form>
+      </section>
+
+      <!-- Tabel Daftar Transaksi & Status -->
+      <section class="card">
+        <h2>Daftar Transaksi & Status Pengerjaan</h2>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Pelanggan</th>
+                <th>Layanan</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Aksi & Notifikasi</th>
+              </tr>
+            </thead>
+            <tbody id="tabel-transaksi">
+              <tr>
+                <td colspan="5" style="text-align: center;">Memuat data dari server...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Daftar Data Pelanggan -->
+    <section class="card" style="margin-top: 20px;">
+      <h2>Data Pelanggan Terdaftar</h2>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Nama Pelanggan</th>
+              <th>Nomor WhatsApp</th>
+              <th>Alamat</th>
+            </tr>
+          </thead>
+          <tbody id="tabel-pelanggan">
+            <tr>
+              <td colspan="3" style="text-align: center;">Memuat data pelanggan...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
