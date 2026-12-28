@@ -1,12 +1,10 @@
 const API_URL = 'http://localhost:3000/api';
 
-// Elemen Form & Kalkulasi Otomatis
 const layananSelect = document.getElementById('layanan');
 const beratInput = document.getElementById('berat');
 const totalHargaInput = document.getElementById('totalHarga');
 const formTransaksi = document.getElementById('form-transaksi');
 
-// Hitung otomatis total harga berdasarkan layanan & berat
 function hitungTotalHarga() {
   const opsiTerpilih = layananSelect.options[layananSelect.selectedIndex];
   const hargaPerKg = Number(opsiTerpilih.getAttribute('data-harga'));
@@ -17,7 +15,6 @@ function hitungTotalHarga() {
 layananSelect.addEventListener('change', hitungTotalHarga);
 beratInput.addEventListener('input', hitungTotalHarga);
 
-// Jalankan saat halaman selesai dimuat
 document.addEventListener('DOMContentLoaded', () => {
   hitungTotalHarga();
   muatSemuaData();
@@ -47,13 +44,15 @@ async function muatTransaksi() {
       if (item.status === 'Selesai') badgeClass = 'badge-selesai';
       if (item.status === 'Diambil') badgeClass = 'badge-diambil';
 
-      // Tombol aksi menyesuaikan status cucian
       let tombolAksi = '';
       if (item.status === 'Diproses') {
         tombolAksi = `<button class="btn-action btn-selesai" onclick="ubahStatus(${item.id}, 'Selesai')">Tandai Selesai</button>`;
       } else if (item.status === 'Selesai') {
         const pesanWa = `Halo ${item.namaPelanggan}, cucian Anda (${item.layanan} - ${item.berat} kg) sudah SELESAI dan siap diambil. Total: Rp${item.totalHarga.toLocaleString('id-ID')}. Terima kasih!`;
-        linkNotifikasiWa = 'https://wa.me' + transaksi[index].noWa + '?text=' + encodeURIComponent(pesan)
+        const urlWa = new URL('https://whatsapp.com');
+        urlWa.pathname = 'send';
+        urlWa.search = 'phone=' + item.noWa + '&text=' + encodeURIComponent(pesanWa);
+        const linkWa = urlWa.href;
         tombolAksi = `
           <a href="${linkWa}" target="_blank" class="btn-action btn-wa">Kirim WA</a>
           <button class="btn-action btn-diambil" onclick="ubahStatus(${item.id}, 'Diambil')">Sudah Diambil</button>
@@ -76,9 +75,9 @@ async function muatTransaksi() {
       `;
     });
   } catch (error) {
-    console.error('Gagal memuat transaksi:', error);
+    console.error('Error pada muatTransaksi:', error);
     document.getElementById('tabel-transaksi').innerHTML =
-      '<tr><td colspan="5" style="color:red; text-align:center;">Gagal terhubung ke server backend (Pastikan npm run dev menyala).</td></tr>';
+      '<tr><td colspan="5" style="color:red; text-align:center;">Terjadi kesalahan saat menampilkan data transaksi.</td></tr>';
   }
 }
 
@@ -88,24 +87,23 @@ formTransaksi.addEventListener('submit', async (event) => {
 
   const namaPelanggan = document.getElementById('namaPelanggan').value.trim();
   const noWa = document.getElementById('noWa').value.trim();
-  const alamat = document.getElementById('alamat').value.trim(); // 
+  const alamatInput = document.getElementById('alamat');
+  const alamat = alamatInput ? alamatInput.value.trim() : '-';
   const layanan = layananSelect.value;
   const berat = Number(beratInput.value);
   const totalHarga = Number(totalHargaInput.value);
 
   try {
-    // Simpan transaksi ke backend
     const resTransaksi = await fetch(`${API_URL}/transaksi`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ namaPelanggan, noWa, layanan, berat, totalHarga })
     });
 
-    // Simpan data pelanggan beserta alamatnya ke backend
     await fetch(`${API_URL}/pelanggan`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ nama: namaPelanggan, noWa, alamat }) // <-- Kirim alamat ke server
+      body: JSON.stringify({ nama: namaPelanggan, noWa, alamat })
     });
 
     if (resTransaksi.ok) {
@@ -115,7 +113,7 @@ formTransaksi.addEventListener('submit', async (event) => {
       muatSemuaData();
     }
   } catch (error) {
-    alert('Gagal menyimpan data. Pastikan server Hono berjalan di port 3000.');
+    alert('Gagal menyimpan data ke server.');
     console.error(error);
   }
 });
@@ -158,7 +156,7 @@ async function muatPelanggan() {
         <tr>
           <td>${p.nama}</td>
           <td>${p.noWa}</td>
-          <td>${p.alamat}</td>
+          <td>${p.alamat || '-'}</td>
         </tr>
       `;
     });

@@ -77,7 +77,10 @@ app.patch('/api/transaksi/:id', async (c) => {
   let linkNotifikasiWa = null
   if (body.status === 'Selesai') {
     const pesan = `Halo ${transaksi[index].namaPelanggan}, cucian Anda (${transaksi[index].layanan} - ${transaksi[index].berat} kg) sudah SELESAI dan siap diambil. Total: Rp${transaksi[index].totalHarga.toLocaleString('id-ID')}. Terima kasih!`
-    linkNotifikasiWa = 'https://wa.me' + transaksi[index].noWa + '?text=' + encodeURIComponent(pesan)
+   const urlWa = new URL('https://whatsapp.com')
+    urlWa.pathname = 'send'
+    urlWa.search = 'phone=' + transaksi[index].noWa + '&text=' + encodeURIComponent(pesan)
+    linkNotifikasiWa = urlWa.href
   }
 
   return c.json({
